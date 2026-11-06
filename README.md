@@ -53,6 +53,8 @@ everything shows.
 | `components/danfo.tsx` | Loads the scene only in the browser, falls back to a flat SVG bus without WebGL, and shows the conductor's call when you tap it. |
 | `components/nav.tsx` | The HUD: mark, sound toggle, Hire me, the circle menu, Lagos time, the current stop, the route map and the "Next stop!" announcer. Sections join the route with `data-stop="Name"`. |
 | `components/stop.tsx`, `lib/route.ts` | The bus-stop eyebrow on each section. Every section is a real Lagos stop (Oshodi, Yaba, Marina, Computer Village, Third Mainland, Lekki, Ijora, Idumota, Surulere, Obalende), and `route.ts` also holds the conductor's calls. |
+| `components/park.tsx` | The Idumota bus park: every screenshot scattered on a plane you drag around (in the Everything else section). |
+| `components/route-sign.tsx` | The danfo route board hanging in Contact. Swings when you scroll past; grab and fling it. |
 | `components/lagos-skyline.tsx` | The Lagos silhouette and moving road behind the hero danfo. |
 | `lib/sound.ts` | The horn and bus bell, synthesized with Web Audio (no audio files). Off until the visitor picks "Board with sound". |
 | `components/ometer-section.tsx`, `lines.tsx`, `builds.tsx`, `work.tsx`, `systems.tsx`, `about.tsx` | Ometer playground, giant sliding word lines, the stacking Shipped deck, the hover-preview work index, the typing terminal, and the bento About. |

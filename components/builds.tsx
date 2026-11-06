@@ -17,7 +17,7 @@ type Build = {
   shots: Shot[]
 }
 
-const BUILDS: Build[] = [
+export const BUILDS: Build[] = [
   {
     id: "switchboard",
     name: "Switchboard",

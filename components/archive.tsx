@@ -4,6 +4,7 @@ import { useState } from "react"
 import { PROJECTS, type Project } from "@/lib/projects"
 import Split from "./split"
 import Stop from "./stop"
+import Park from "./park"
 
 type Filter = "all" | "apps" | "frontend" | "fullstack" | "systems"
 
@@ -37,7 +38,11 @@ export default function Archive() {
             {`${ALL.length} projects, from Android and Windows apps to a microservices setup in Spring Boot. Filter by what you're hiring for.`}
           </p>
         </div>
+      </div>
 
+      <Park />
+
+      <div className="wrap">
         <div className="filters" role="group" aria-label="Filter projects">
           {(Object.keys(LABELS) as Filter[]).map((f) => (
             <button

@@ -1116,3 +1116,57 @@ html.calm .lagos-lane { animation: none; }
   .stop { flex-wrap: wrap; row-gap: .3rem; }
 }
 .hud-speaker { color: var(--yellow); flex: none; }
+
+/* ── Idumota bus park (drag canvas) ──────────────────────── */
+.park { margin: 2.5rem 0 3rem; }
+.park-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0 var(--gutter); max-width: 1280px; margin: 0 auto .9rem; }
+.park-k { font: 600 .8rem/1 var(--f-code); text-transform: uppercase; letter-spacing: .06em; }
+.park-k .display { font-size: 1.6rem; text-transform: none; letter-spacing: 0; margin-right: .3rem; }
+.park-hint { font: 700 .95rem/1 var(--f-sans); background: var(--ink); color: var(--yellow); padding: .5rem .8rem; border-radius: 999px; white-space: nowrap; }
+.park-view {
+  position: relative; height: min(78vh, 720px); overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none;
+  background: var(--ink); border-block: 3px solid var(--ink);
+  background-image: radial-gradient(rgba(255,199,44,.14) 1.4px, transparent 1.6px); background-size: 28px 28px;
+}
+.park-view.is-dragging { cursor: grabbing; }
+.park-plane { position: absolute; left: 0; top: 0; width: 300%; height: 130%; will-change: transform; }
+.park-tile {
+  position: absolute; display: block; border: 3px solid var(--paper); border-radius: 12px; overflow: hidden; background: var(--ink-2);
+  box-shadow: 8px 8px 0 rgba(0,0,0,.35); transition: scale .35s cubic-bezier(.2,1.4,.4,1), box-shadow .3s, border-color .3s;
+}
+.park-tile img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; pointer-events: none; }
+.park-tile.is-tall img { aspect-ratio: 9 / 18; }
+.park-label {
+  position: absolute; left: .6rem; bottom: .6rem; font: 700 .85rem/1 var(--f-sans); background: var(--yellow); color: var(--ink);
+  padding: .4rem .6rem; border-radius: 999px; opacity: 0; translate: 0 6px; transition: opacity .2s, translate .3s;
+}
+.park-tile:hover { scale: 1.05; z-index: 2; border-color: var(--yellow); box-shadow: 12px 12px 0 var(--coral); }
+.park-tile:hover .park-label { opacity: 1; translate: 0 0; }
+@media (max-width: 760px) {
+  .park-view { height: 70vh; }
+  .park-plane { width: 820%; height: 112%; }
+  .park-hint { display: none; }
+}
+
+/* ── Swinging route sign in Contact ──────────────────────── */
+.contact { position: relative; }
+.rsign-wrap { position: absolute; top: 0; right: clamp(1rem, 8vw, 9rem); z-index: 3; }
+.rsign { transform-origin: 50% 0; cursor: grab; touch-action: none; padding-top: 0; }
+.rsign.is-grabbed { cursor: grabbing; }
+.rsign-strings { display: block; height: 110px; margin: 0 auto; width: 62%; border-inline: 3px solid var(--ink); }
+.rsign-board {
+  display: grid; gap: .35rem; justify-items: center; padding: .9rem 1.3rem 1rem;
+  background: var(--paper); color: var(--ink); border: 4px solid var(--ink); border-radius: 14px; box-shadow: 8px 8px 0 var(--ink);
+  rotate: 0deg;
+}
+.rsign-board::before { content: ""; position: absolute; }
+.rsign-note { font: 700 .72rem/1 var(--f-code); text-transform: uppercase; letter-spacing: .08em; background: var(--coral); padding: .35rem .5rem; border-radius: 5px; }
+.rsign-route { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1; white-space: nowrap; }
+.rsign-route em { font-style: normal; color: var(--coral); margin: 0 .35rem; font-family: var(--f-sans); font-weight: 800; }
+@media (max-width: 760px) {
+  .rsign-wrap { right: 1rem; }
+  .rsign-strings { height: 26px; }
+  .contact { padding-top: 9.5rem; }
+  .rsign-board { padding: .6rem .8rem .7rem; box-shadow: 5px 5px 0 var(--ink); }
+  .rsign-route { font-size: 1.15rem; }
+}

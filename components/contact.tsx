@@ -3,6 +3,7 @@
 import { useState } from "react"
 import Split from "./split"
 import Stop from "./stop"
+import RouteSign from "./route-sign"
 
 const EMAIL = "wealthhajoh87@gmail.com"
 
@@ -21,6 +22,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="contact" aria-labelledby="contact-title" data-stop="Contact">
+      <RouteSign from="Oshodi" to="Obalende" note="Last stop · Hire me" />
       <div className="wrap">
         <Stop n="09" name="Last stop" />
         <Split as="h2" id="contact-title" className="display contact-title" text="Let's build / something" lines />

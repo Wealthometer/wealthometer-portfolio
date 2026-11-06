@@ -19,7 +19,7 @@ type Feature = {
   extra?: { label: string; href: string }
 }
 
-const FEATURES: Feature[] = [
+export const FEATURES: Feature[] = [
   {
     title: "Ometer, my programming language",
     desc: "A dynamically typed language for the web, written from scratch in TypeScript. Source goes through a lexer, a recursive-descent parser and a bytecode compiler, then runs on a stack-based VM with a built-in web framework. The editor at the top of this page runs it.",
