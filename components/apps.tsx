@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger"
 import Split from "./split"
 import Stop from "./stop"
 import { APPS, APPS_SITE, type App } from "@/lib/apps"
+import { isCalm, whenBoarded } from "@/lib/boarding"
 
 // The installable apps, as a strip that scrolls sideways while the section is pinned.
 // On narrow screens it becomes a swipeable row instead of a pin.
@@ -13,7 +14,19 @@ export default function Apps() {
   const section = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    let mm: gsap.MatchMedia | null = null
+    const stop = whenBoarded(() => {
+      if (isCalm()) return
+      mm = setup()
+    })
+    return () => {
+      stop()
+      mm?.revert()
+    }
+  }, [])
+
+  // On the calm ride the strip stays a native sideways scroller (see .apps in globals.css).
+  function setup() {
     gsap.registerPlugin(ScrollTrigger)
     const el = section.current!
     const mm = gsap.matchMedia()
@@ -79,8 +92,10 @@ export default function Apps() {
       })
     })
 
-    return () => mm.revert()
-  }, [])
+    // The deck and fonts above change the page height after load; re-measure the pin.
+    requestAnimationFrame(() => ScrollTrigger.refresh())
+    return mm
+  }
 
   const android = APPS.filter((a) => a.platform === "android").length
   const windows = APPS.length - android

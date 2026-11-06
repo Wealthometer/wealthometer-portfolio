@@ -3,7 +3,7 @@ import Split from "./split"
 import Stop from "./stop"
 
 const TOOLBOX = [
-  { group: "Back end", items: ["Node.js", "NestJS", "Express", "Spring Boot", "FastAPI", "Go", "Rust", "Laravel"] },
+  { group: "Back end", items: ["Java", "Spring Boot", "Node.js", "NestJS", "Express", "FastAPI", "Go", "Rust", "Laravel"] },
   { group: "Front end", items: ["React", "Next.js", "TypeScript", "GSAP", "Three.js", "Tailwind", "Vue", "Svelte"] },
   { group: "Mobile & desktop", items: ["React Native", "Expo", "Flutter", "Kotlin", "Electron", "Tauri"] },
   { group: "Systems", items: ["C", "C++", "Rust", "x86 Assembly", "Sockets", "Memory management"] },
@@ -32,23 +32,26 @@ export default function About() {
             </p>
           </div>
 
-          <div className="bento-card b-fact tone-yellow">
+          <div className="bento-card b-fact ticket tone-yellow" data-glyph="{ }">
+            <span className="ticket-head" aria-hidden="true"><span>Danfo ticket</span><span>No. 0600</span></span>
             <b className="display" data-count>600+</b>
-            <span>repositories on GitHub</span>
+            <span className="ticket-foot">repositories on GitHub</span>
           </div>
-          <div className="bento-card b-fact tone-coral">
+          <div className="bento-card b-fact ticket tone-coral" data-glyph="₦">
+            <span className="ticket-head" aria-hidden="true"><span>Danfo ticket</span><span>No. 1600</span></span>
             <b className="display" data-count>₦1.6bn</b>
-            <span>processed by the Dangote IPO platform I built</span>
+            <span className="ticket-foot">processed by the Dangote IPO platform I built</span>
           </div>
           <div className="bento-card b-now">
             <span className="b-label"><i aria-hidden="true" />Right now</span>
-            <b>Backend Developer</b>
-            <span>Lincoln City Property · a mobile banking app for a microfinance business</span>
+            <b>Open to work</b>
+            <span>Freelance projects and full-time backend or full-stack roles</span>
+            <a className="b-now-cta" href="#contact">Board with me <span aria-hidden="true">→</span></a>
           </div>
-          <div className="bento-card b-clock tone-mint">
-            <span className="b-label">In Lagos it&apos;s</span>
+          <div className="bento-card b-clock ticket tone-mint" data-glyph="◷">
+            <span className="ticket-head" aria-hidden="true"><span>In Lagos</span><span>WAT · UTC+1</span></span>
             <b className="display"><LagosTime /></b>
-            <span>WAT · UTC+1 · I reply within a day</span>
+            <span className="ticket-foot">I reply within a day</span>
           </div>
 
           <div className="bento-card b-langs">

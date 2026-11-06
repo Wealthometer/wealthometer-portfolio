@@ -27,7 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('m');setTimeout(function(){if(!window.__motionOk){d.classList.remove('m');var p=document.querySelector('.pre');if(p)p.style.display='none'}},6000)})()",
+              "(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('wh-motion')}catch(e){}if(s==='calm'){d.classList.add('calm');window.__calm=true;return}d.classList.add('m');setTimeout(function(){if(!window.__motionOk){d.classList.remove('m');var p=document.querySelector('.pre');if(p)p.style.display='none'}},6000)})()",
           }}
         />
       </head>

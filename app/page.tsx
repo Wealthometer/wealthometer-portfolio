@@ -51,7 +51,7 @@ export default function Home() {
           className="ticker-big"
           dir={-1}
           speed={30}
-          items={["Let's build something", "APIs that scale", "Apps people install", "Sites that move", "Languages from scratch"]}
+          items={["Let's build something", "Oshodi", "Mushin", "Costain", "Ijora", "Ajegunle", "Marina", "CMS", "Obalende", "Hire me, last stop"]}
         />
         <Contact />
       </main>

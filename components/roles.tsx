@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
+import { isCalm } from "@/lib/boarding"
 
 const ROLES = ["APIs that scale", "servers in C & Rust", "Android & Windows apps", "my own language", "sites that move"]
 
@@ -9,8 +10,9 @@ const ROLES = ["APIs that scale", "servers in C & Rust", "Android & Windows apps
 export default function Roles() {
   const [i, setI] = useState(0)
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    const t = setInterval(() => setI((v) => (v + 1) % ROLES.length), 2200)
+    const t = setInterval(() => {
+      if (window.__introDone && !isCalm()) setI((v) => (v + 1) % ROLES.length)
+    }, 2200)
     return () => clearInterval(t)
   }, [])
   return (

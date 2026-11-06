@@ -3,23 +3,38 @@
 import { useEffect, useRef } from "react"
 import gsap from "gsap"
 import { setSound } from "@/lib/sound"
+import { board as boardNow, deviceWantsCalm, setCalm, storedMotion } from "@/lib/boarding"
 
 // A short curtain while fonts load: a counter runs to 100, then the visitor boards
-// with or without sound. The stripes flash, the ink columns lift one after another
-// and the hero plays in.
+// with or without sound. If their device asks for reduced motion, a "Calm ride" switch
+// appears, already on. The stripes flash, the ink columns lift one after another and
+// the hero plays in (or, on the calm ride, the curtain simply goes).
 export default function Preloader() {
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const el = ref.current
-    const done = () => {
-      window.__introDone = true
-      window.dispatchEvent(new Event("intro"))
-    }
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const done = () => boardNow()
+    const stored = storedMotion()
+    if (!el || stored === "calm") {
+      setCalm(true)
       if (el) el.style.display = "none"
       done()
       return
+    }
+    let calm = stored !== "full" && deviceWantsCalm()
+    const calmBtn = el.querySelector<HTMLButtonElement>(".pre-calm")
+    if (calmBtn) {
+      calmBtn.hidden = !deviceWantsCalm()
+      const paint = () => {
+        calmBtn.setAttribute("aria-pressed", String(calm))
+        calmBtn.querySelector("b")!.textContent = calm ? "on" : "off"
+      }
+      paint()
+      calmBtn.onclick = () => {
+        calm = !calm
+        paint()
+      }
     }
 
     const num = el.querySelector<HTMLElement>(".pre-num")!
@@ -55,9 +70,16 @@ export default function Preloader() {
     const board = (withSound: boolean) => {
       setSound(withSound)
       el.querySelectorAll("button").forEach((b) => (b.disabled = true))
+      setCalm(calm)
+      if (calm) {
+        tl.kill()
+        el.style.display = "none"
+        done()
+        return
+      }
       tl.play("out")
     }
-    const buttons = Array.from(el.querySelectorAll<HTMLButtonElement>(".pre-gate button"))
+    const buttons = Array.from(el.querySelectorAll<HTMLButtonElement>(".pre-gate button[data-sound]"))
     const handlers = buttons.map((b) => {
       const h = () => board(b.dataset.sound === "1")
       b.addEventListener("click", h)
@@ -93,6 +115,10 @@ export default function Preloader() {
           Board with sound
         </button>
         <button type="button" className="btn pre-quiet" data-sound="0">Board quietly</button>
+        <button type="button" className="pre-calm" aria-pressed="false" hidden>
+          <span className="pre-calm-switch" aria-hidden="true" />
+          Calm ride (less motion): <b>off</b>
+        </button>
       </div>
       <p className="pre-num display" aria-hidden="true">0</p>
     </div>

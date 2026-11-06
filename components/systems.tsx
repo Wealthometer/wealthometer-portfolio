@@ -17,6 +17,7 @@ const SYSTEMS = [
 
 import { useEffect, useRef, useState } from "react"
 import Split from "./split"
+import { isCalm } from "@/lib/boarding"
 import Stop from "./stop"
 
 const CMD = "ls -l ~/under-the-hood"
@@ -31,15 +32,15 @@ export default function Systems() {
   useEffect(() => {
     const el = term.current
     if (!el) return
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setTyped(CMD.length)
-      setPrinted(true)
-      return
-    }
     let timer = 0
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return
       io.disconnect()
+      if (isCalm()) {
+        setTyped(CMD.length)
+        setPrinted(true)
+        return
+      }
       let n = 0
       timer = window.setInterval(() => {
         n++

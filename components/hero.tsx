@@ -1,5 +1,6 @@
 import Danfo from "./danfo"
 import Roles from "./roles"
+import LagosSkyline from "./lagos-skyline"
 
 const NAME = ["Wealth", "Hajoh"]
 
@@ -7,6 +8,7 @@ export default function Hero() {
   return (
     <header id="top" className="hero" data-stop="Home">
       <div className="hero-dots" aria-hidden="true" />
+      <LagosSkyline />
       <div className="wrap hero-top">
         <p className="hero-kicker"><span className="hero-kicker-line" aria-hidden="true" />my name is</p>
         <p className="hero-status"><i aria-hidden="true" />Open to freelance &amp; full-time</p>

@@ -233,7 +233,7 @@ export default function DanfoScene({ hop, reduced, onReady }: Props) {
     <div ref={wrap} className="danfo-canvas">
       <Canvas
         flat
-        dpr={[1, 2]}
+        dpr={typeof window !== "undefined" && innerWidth < 900 ? [1, 1.5] : [1, 2]}
         camera={{ position: [0, 2.2, 10.5], fov: 32 }}
         frameloop={loop}
         gl={{ antialias: true, alpha: true }}

@@ -4,16 +4,16 @@ import { useEffect } from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import Lenis from "lenis"
+import { isCalm, whenBoarded } from "@/lib/boarding"
 
 // One place for the page-wide motion: smooth scrolling, the hero intro, letter reveals,
 // section entrances, parallax, magnetic buttons, the velocity tickers and the nav.
 // Components opt in with class names and data attributes, so most of them stay server
-// components. With reduced motion, none of this runs and the page is static.
+// components. On the calm ride (chosen at the gate), none of this runs and the page is static.
 
 declare global {
   interface Window {
     __motionOk?: boolean
-    __introDone?: boolean
     __lenis?: Lenis
   }
 }
@@ -22,11 +22,26 @@ const rand = gsap.utils.random
 
 export default function Motion() {
   useEffect(() => {
-    const root = document.documentElement
     window.__motionOk = true
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let cleanup: () => void = () => {}
+    const stop = whenBoarded(() => {
+      cleanup = init()
+    })
+    return () => {
+      stop()
+      cleanup()
+    }
+  }, [])
+
+  return null
+}
+
+// Starts everything once the visitor has boarded, unless they chose the calm ride.
+function init(): () => void {
+    const root = document.documentElement
+    if (isCalm()) {
       root.classList.remove("m")
-      return
+      return () => {}
     }
     root.classList.add("m")
     gsap.registerPlugin(ScrollTrigger)
@@ -41,7 +56,6 @@ export default function Motion() {
     // ── Smooth scroll ────────────────────────────────────────
     const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 })
     window.__lenis = lenis
-    if (!window.__introDone) lenis.stop()
     lenis.on("scroll", ScrollTrigger.update)
     const raf = (t: number) => lenis.raf(t * 1000)
     gsap.ticker.add(raf)
@@ -199,12 +213,13 @@ export default function Motion() {
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
         gsap.fromTo(el, { y: 48, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%" } })
       })
-      gsap.utils.toArray<HTMLElement>("[data-stagger]").forEach((list) => {
+      // Phones get content straight away: no staggered fade on long lists.
+      if (fine) gsap.utils.toArray<HTMLElement>("[data-stagger]").forEach((list) => {
         const kids = Array.from(list.children) as HTMLElement[]
         gsap.set(kids, { y: 40, autoAlpha: 0 })
         ScrollTrigger.batch(kids, {
-          start: "top 94%",
-          onEnter: (b) => gsap.to(b, { y: 0, autoAlpha: 1, duration: 0.8, ease: "power3.out", stagger: 0.07, overwrite: true }),
+          start: "top 98%",
+          onEnter: (b) => gsap.to(b, { y: 0, autoAlpha: 1, duration: 0.55, ease: "power3.out", stagger: 0.05, overwrite: true }),
         })
       })
 
@@ -293,7 +308,7 @@ export default function Motion() {
           )
           .fromTo(".hero-stage", { xPercent: -120, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, duration: 1.6, ease: "expo.out" }, "-=1.2")
           .fromTo(".hero-top > *, .hero-copy > *, .hero-actions > *, .hero-scroll", { y: 34, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.06 }, "-=1.1")
-          .fromTo(".hud-mark, .hud-right, .hud-time, .hud-stop", { y: -30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.05, ease: "back.out(2)" }, "-=0.9")
+          .fromTo(".hud-mark, .hud-right, .route", { y: -30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.05, ease: "back.out(2)" }, "-=0.9")
       })
     if (window.__introDone) intro()
     else window.addEventListener("intro", intro, { once: true })
@@ -312,7 +327,4 @@ export default function Motion() {
       lenis.destroy()
       delete window.__lenis
     }
-  }, [])
-
-  return null
 }

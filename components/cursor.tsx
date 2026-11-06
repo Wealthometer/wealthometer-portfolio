@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react"
 import gsap from "gsap"
+import { isCalm, whenBoarded } from "@/lib/boarding"
 
 // A coral dot with a trailing ring. It swells over anything clickable, and over
 // elements with data-cursor="Label" it becomes a bubble with that label.
@@ -11,7 +12,18 @@ export default function Cursor() {
   const label = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
-    if (!matchMedia("(pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    let cleanup = () => {}
+    const stop = whenBoarded(() => {
+      if (!matchMedia("(pointer: fine)").matches || isCalm()) return
+      cleanup = start()
+    })
+    return () => {
+      stop()
+      cleanup()
+    }
+  }, [])
+
+  function start() {
     const d = dot.current!
     const r = ring.current!
     const l = label.current!
@@ -79,7 +91,7 @@ export default function Cursor() {
       window.removeEventListener("pointerup", up)
       document.documentElement.removeEventListener("pointerleave", leave)
     }
-  }, [])
+  }
 
   return (
     <>

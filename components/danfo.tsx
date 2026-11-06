@@ -4,10 +4,11 @@ import dynamic from "next/dynamic"
 import { useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
 import { honk as horn } from "@/lib/sound"
+import { isCalm, whenBoarded } from "@/lib/boarding"
+import { CALLS } from "@/lib/route"
 
 const DanfoScene = dynamic(() => import("./danfo-scene"), { ssr: false })
 
-const CALLS = ["Oshodi! Oshodi!", "CMS, enter with your change!", "Ojuelegba, one chance!", "Wole! Wole!", "Yaba, straight!", "Ikeja along! Hire me!"]
 
 function hasWebGL() {
   try {
@@ -28,7 +29,7 @@ export default function Danfo() {
 
   useEffect(() => {
     setGl(hasWebGL())
-    setReduced(matchMedia("(prefers-reduced-motion: reduce)").matches)
+    return whenBoarded(() => setReduced(isCalm()))
   }, [])
 
   useEffect(() => {

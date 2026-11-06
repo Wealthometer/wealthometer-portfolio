@@ -131,7 +131,7 @@ export default function Work() {
 
         <div className="windex" ref={list} onPointerLeave={() => setActive(null)} data-stagger>
           {FEATURES.map((f, i) => (
-            <article key={f.title} className={`wrow${active === i ? " is-on" : ""}`} onPointerEnter={() => setActive(i)}>
+            <article key={f.title} className={`wrow${active === i ? " is-on" : ""}`} onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}>
               <span className="wrow-fill" aria-hidden="true" />
               <span className="wrow-n display">{String(i + 1).padStart(2, "0")}</span>
               <div className="wrow-main">

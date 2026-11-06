@@ -3,20 +3,11 @@
 import { useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
 import LagosTime from "./lagos-time"
+import { ROUTE } from "@/lib/route"
+import { isCalm, setCalm } from "@/lib/boarding"
 import { bell, onSound, setSound, soundOn } from "@/lib/sound"
 
-const STOPS = [
-  { href: "#top", label: "Home" },
-  { href: "#ometer", label: "Ometer" },
-  { href: "#builds", label: "Shipped" },
-  { href: "#apps", label: "Apps" },
-  { href: "#experience", label: "The road" },
-  { href: "#work", label: "Work" },
-  { href: "#systems", label: "Systems" },
-  { href: "#archive", label: "Everything else" },
-  { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
-]
+const STOPS = ROUTE
 
 const SOCIALS = [
   { href: "https://github.com/Wealthometer", label: "GitHub" },
@@ -110,10 +101,10 @@ export default function Nav() {
       </a>
 
       <div className="hud-right">
-        <button type="button" className={`hud-sound${sound ? " is-on" : ""}`} aria-pressed={sound} onClick={() => setSound(!sound)}>
-          <span className="hud-eq" aria-hidden="true"><i /><i /><i /><i /></span>
-          <span className="sr-only">Sound</span>
-          <span aria-hidden="true">{sound ? "On" : "Off"}</span>
+        <button type="button" className={`hud-sound${sound ? " is-on" : ""}`} aria-pressed={sound} aria-label="Sound" onClick={() => setSound(!sound)}>
+          <svg className="hud-speaker" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor" />{sound ? <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /> : <path d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />}</svg>
+          {sound && <span className="hud-eq" aria-hidden="true"><i /><i /><i /><i /></span>}
+          <span>Sound {sound ? "on" : "off"}</span>
         </button>
         <a href="#contact" className="btn btn-ink hud-hire">Hire me</a>
         <button
@@ -129,12 +120,6 @@ export default function Nav() {
         </button>
       </div>
 
-      <p className="hud-time" aria-hidden="true">Lagos <LagosTime /> WAT</p>
-      <p className="hud-stop" aria-hidden="true">
-        <span className="hud-stop-n">Stop {String(stop).padStart(2, "0")}</span>
-        <span className="hud-stop-name" key={label}>{label}</span>
-        <span className="hud-bar"><i style={{ transform: `scaleX(${progress})` }} /></span>
-      </p>
 
       <nav className="route" aria-label="Route map">
         <span className="route-line" aria-hidden="true"><i style={{ transform: `scaleY(${progress})` }} /></span>
@@ -146,7 +131,7 @@ export default function Nav() {
             <li key={s.href} style={{ top: `${(i / (STOPS.length - 1)) * 100}%` }}>
               <a href={s.href} className={i <= stop ? "is-past" : undefined} aria-current={i === stop ? "location" : undefined}>
                 <span className="route-dot" aria-hidden="true" />
-                <span className="route-label">{s.label}</span>
+                <span className="route-label">{s.place} · {s.label}</span>
               </a>
             </li>
           ))}
@@ -164,8 +149,8 @@ export default function Nav() {
             exit={{ x: "-110vw", rotate: -8 }}
             transition={{ type: "spring", stiffness: 140, damping: 18 }}
           >
-            <span className="announce-k">Next stop · {String(announce.n).padStart(2, "0")}</span>
-            <span className="announce-name display">{announce.name}!</span>
+            <span className="announce-k">Next stop · {String(announce.n).padStart(2, "0")} · {announce.name}</span>
+            <span className="announce-name display">{ROUTE[announce.n]?.place}!</span>
           </motion.div>
         )}
       </AnimatePresence>
@@ -194,6 +179,7 @@ export default function Nav() {
                     <a ref={i === 0 ? first : undefined} href={s.href} className={i === stop ? "is-here" : undefined} onClick={() => { window.__lenis?.start(); setOpen(false) }}>
                       <span className="menu-n">{String(i).padStart(2, "0")}</span>
                       <span className="display">{s.label}</span>
+                      <span className="menu-place">{s.place}</span>
                       {i === stop && <span className="menu-here">you are here</span>}
                     </a>
                   </motion.li>
@@ -211,6 +197,21 @@ export default function Nav() {
                 <p className="menu-k">Elsewhere</p>
                 <p className="menu-socials">
                   {SOCIALS.map((s) => <a key={s.href} className="text-link" href={s.href} target="_blank" rel="noreferrer">{s.label}</a>)}
+                </p>
+                <p className="menu-k">Ride settings</p>
+                <p className="menu-toggles">
+                  <button type="button" className="menu-toggle" aria-pressed={sound} onClick={() => setSound(!sound)}>Sound: <b>{sound ? "on" : "off"}</b></button>
+                  <button
+                    type="button"
+                    className="menu-toggle"
+                    aria-pressed={!isCalm()}
+                    onClick={() => {
+                      setCalm(!isCalm())
+                      location.reload()
+                    }}
+                  >
+                    Motion: <b>{isCalm() ? "calm" : "full"}</b>
+                  </button>
                 </p>
                 <p className="menu-k">In Lagos</p>
                 <p className="menu-time display"><LagosTime seconds /></p>
